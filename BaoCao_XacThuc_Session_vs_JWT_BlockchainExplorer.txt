@@ -1,0 +1,13 @@
+Bao cao: Lua chon phuong phap xac thuc cho Blockchain Explorer
+
+Trong boi canh Blockchain Explorer phuc vu hang trieu nguoi dung toan cau tren web, mobile va nhieu microservices, viec lua chon co che xac thuc anh huong truc tiep den kha nang mo rong, hieu nang va trai nghiem nguoi dung. Hai phuong an pho bien la Session-based Authentication va JSON Web Token (JWT).
+
+Session-based Authentication hoat dong bang cach luu trang thai dang nhap cua nguoi dung tren server. Sau khi dang nhap, server tao session id va gui ve client qua cookie. Uu diem dau tien cua cach nay la de trien khai va quen thuoc trong cac ung dung web truyen thong. Server nam quyen kiem soat session, nen co the huy phien dang nhap nhanh khi nguoi dung logout hoac khi phat hien rui ro bao mat. Uu diem thu hai la thong tin nhay cam khong can nam trong client, vi server luu trang thai chinh.
+
+Tuy nhien, Session-based co nhieu han che trong he thong Blockchain Explorer quy mo lon. Nhuoc diem dau tien la server phai luu session, dan den kho khan khi mo rong ngang. Neu co nhieu instance backend, he thong can sticky session hoac session store tap trung nhu Redis, lam tang do phuc tap va chi phi van hanh. Nhuoc diem thu hai la khong toi uu cho mobile app va microservices. Moi request co the can truy van session store de xac minh, gay them do tre trong moi truong phan tan va luu luong cao.
+
+JWT la co che xac thuc stateless. Sau khi dang nhap, server cap token chua thong tin dinh danh va quyen han cua nguoi dung, duoc ky bang secret key hoac private key. Uu diem dau tien cua JWT la kha nang mo rong cao, vi server khong can luu session. Moi service co the tu xac minh token bang signing key, giam tai cho he thong trung tam. Uu diem thu hai la JWT phu hop voi API, mobile, web va microservices. Client chi can gui Bearer Token trong header Authorization, cac service phan tan co the xu ly doc lap.
+
+JWT cung co nhuoc diem. Thu nhat, viec thu hoi token kho hon session, vi token hop le cho den khi het han neu khong co blacklist hoac co che revoke rieng. Thu hai, neu token bi lo, ke tan cong co the su dung token den khi het han. Ngoai ra, JWT can duoc thiet ke dung: thoi gian song ngan, refresh token an toan, HTTPS bat buoc, va khong dua du lieu nhay cam vao payload.
+
+De xay dung Blockchain Explorer, toi de xuat su dung JWT ket hop access token ngan han va refresh token. Ly do la he thong can scalability cao, hoat dong tot tren web/mobile, va phu hop voi kien truc microservices. Session-based van phu hop voi ung dung web nho, nhung voi he thong phan tan va luu luong lon, JWT dem lai hieu nang va kha nang mo rong tot hon. Can bo sung co che revoke refresh token, luu refresh token an toan, va su dung role/claim hop ly de dam bao bao mat.

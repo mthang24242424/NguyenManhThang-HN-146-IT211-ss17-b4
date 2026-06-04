@@ -1,0 +1,37 @@
+Phan 1 - Phan tich logic Session-based Authentication va JWT
+
+Trong he thong Blockchain Explorer, yeu cau quan trong nhat la kha nang mo rong cao, hoat dong tot tren web/mobile va phu hop voi kien truc microservices phan tan. Vi vay, viec lua chon co che xac thuc can duoc danh gia dua tren kha nang xu ly hang trieu nguoi dung dong thoi va kha nang xac thuc qua nhieu dich vu.
+
+1. Session-based Authentication
+
+Session-based Authentication la co che xac thuc co trang thai. Khi nguoi dung dang nhap thanh cong, server tao mot session va luu thong tin session o phia server. Client chi giu session id, thuong nam trong cookie. O cac request tiep theo, client gui session id len server, server tra cuu session de biet nguoi dung la ai.
+
+Uu diem:
+
+- De trien khai trong cac ung dung web truyen thong. Server quan ly toan bo trang thai dang nhap nen lap trinh vien de kiem soat.
+- De huy session khi nguoi dung logout hoac khi phat hien rui ro bao mat. Vi session nam tren server, server co the xoa session bat cu luc nao.
+
+Nhuoc diem:
+
+- Kho mo rong ngang khi co hang trieu nguoi dung. Neu co nhieu server backend, he thong phai dung sticky session hoac session store tap trung nhu Redis. Dieu nay lam tang do phuc tap va chi phi van hanh.
+- Khong toi uu cho microservices va mobile API. Moi request co the phai truy van session store de xac minh nguoi dung, gay tang do tre trong moi truong phan tan.
+
+2. JSON Web Token (JWT)
+
+JWT la co che xac thuc stateless. Sau khi dang nhap, server tao token co chua thong tin dinh danh, role/claim va thoi gian het han. Token duoc ky bang secret key hoac private key. Client gui token trong header Authorization theo dang Bearer Token.
+
+Uu diem:
+
+- Kha nang mo rong cao vi server khong can luu session. Moi backend service co the tu xac minh token bang signing key.
+- Phu hop voi web, mobile va microservices. Token co the duoc gui qua API mot cach thong nhat, giup cac service phan tan xac thuc doc lap.
+
+Nhuoc diem:
+
+- Kho thu hoi token hon session. Neu access token con han, no van co the duoc chap nhan tru khi he thong co blacklist hoac revoke mechanism.
+- Neu token bi lo, ke tan cong co the su dung token den khi het han. Vi vay can HTTPS, access token ngan han, refresh token an toan va khong luu thong tin nhay cam trong payload.
+
+3. De xuat
+
+Voi Blockchain Explorer, nen uu tien JWT thay vi Session-based Authentication. Ly do la he thong can phuc vu luu luong rat lon, nhieu nen tang va nhieu microservices. JWT giup giam phu thuoc vao session store tap trung, tang kha nang mo rong ngang va giam do tre khi xac thuc giua cac dich vu.
+
+Giai phap phu hop la su dung access token ngan han ket hop refresh token. Access token dung de goi API, refresh token dung de cap lai access token khi het han. De tang bao mat, refresh token nen duoc luu va quan ly tren server de co the revoke khi can. He thong cung nen dung HTTPS, cau hinh expiration hop ly va chi dua cac claims can thiet nhu userId, roles vao JWT.
